@@ -1,0 +1,68 @@
+plugins {
+    alias(libs.plugins.androidApplication)
+}
+
+android {
+    namespace 'com.iksm.medipresent'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.iksm.medipresent"
+        minSdk 27
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.activity
+    implementation libs.constraintlayout
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+
+    // Room runtime
+    implementation "androidx.room:room-runtime:2.6.1"
+
+    // Annotation processor (Java projects)
+    annotationProcessor "androidx.room:room-compiler:2.6.1"
+
+    // If you are using Kotlin
+    // kapt "androidx.room:room-compiler:2.6.1"
+
+    // Optional: For coroutines (if you want async in Kotlin)
+    implementation "androidx.room:room-ktx:2.6.1"
+
+    // Optional: If you want RxJava support
+    implementation "androidx.room:room-rxjava3:2.6.1"
+
+    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:19.0.1'
+
+    implementation 'androidx.documentfile:documentfile:1.1.0'
+    implementation 'com.github.bumptech.glide:glide:4.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'com.github.chrisbanes:PhotoView:2.3.0'
+}

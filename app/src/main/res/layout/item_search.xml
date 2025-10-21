@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_margin="10dp"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardCornerRadius="5dp"
+    android:id="@+id/clkcard"
+    app:cardElevation="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:orientation="vertical"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:scaleType="fitXY" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp">
+
+            <Button
+                android:id="@+id/viewImg"
+                android:layout_width="match_parent"
+                android:layout_weight="1"
+                android:text="View"
+                android:background="#2196F3"
+                android:textColor="@color/white"
+                android:layout_margin="10dp"
+                android:layout_height="wrap_content"/>
+
+            <Button
+                android:id="@+id/addImg"
+                android:layout_width="match_parent"
+                android:layout_weight="1"
+                android:text="Add to"
+                android:background="#2196F3"
+                android:layout_margin="10dp"
+                android:textColor="@color/white"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
