@@ -2,6 +2,8 @@ package com.iksm.medipresent.adapters;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,6 +20,7 @@ import com.iksm.medipresent.ImageViewxx;
 import com.iksm.medipresent.R;
 import com.iksm.medipresent.db.AppDatabase;
 import com.iksm.medipresent.db.ImageEntity;
+import com.stfalcon.imageviewer.StfalconImageViewer;
 
 import java.io.File;
 import java.util.List;
@@ -67,9 +70,20 @@ public class DoctorImagesAdapter extends RecyclerView.Adapter<DoctorImagesAdapte
                 .into(holder.imageView);
 
         holder.viewimg.setOnClickListener(v -> {
-            Intent intent = new Intent(v.getContext(), ImageViewxx.class);
-            intent.putExtra("image_path", image.imagePath); // imagePath from DB
-            v.getContext().startActivity(intent);
+
+//            new StfalconImageViewer.Builder<>(v.getContext(), images, (imageView, imageUrl) ->
+//                    Glide.with(v.getContext()).load(new File(image.imagePath)).into(imageView))
+//                    .withStartPosition(position) // start from clicked image
+//                    .show();
+
+            new StfalconImageViewer.Builder<>(v.getContext(), images, (imageView, imageUrl) ->
+                    Glide.with(v.getContext())
+                            .load(new File(imageUrl.imagePath)) // use imageUrl from list
+                            .into(imageView))
+                    .withStartPosition(position) // start from clicked image
+                    .show();
+
+
         });
 
         holder.add.setText("Remove");

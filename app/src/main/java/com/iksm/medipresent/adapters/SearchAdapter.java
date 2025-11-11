@@ -23,6 +23,7 @@ import com.iksm.medipresent.db.AppDatabase;
 import com.iksm.medipresent.db.DoctorEntity;
 import com.iksm.medipresent.db.ImageDoctorCrossRef;
 import com.iksm.medipresent.db.ImageEntity;
+import com.stfalcon.imageviewer.StfalconImageViewer;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -71,9 +72,21 @@ public class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.ViewHolder
                 .into(holder.imageView);
 
         holder.viewimg.setOnClickListener(v -> {
-            Intent intent = new Intent(v.getContext(), ImageViewxx.class);
-            intent.putExtra("image_path", item.imagePath); // imagePath from DB
-            v.getContext().startActivity(intent);
+//            Intent intent = new Intent(v.getContext(), ImageViewxx.class);
+//            intent.putExtra("image_path", item.imagePath); // imagePath from DB
+//            v.getContext().startActivity(intent);
+
+//            new StfalconImageViewer.Builder<>(v.getContext(), data, (imageView, imageUrl) ->
+//                    Glide.with(v.getContext()).load(new File(item.imagePath)).into(imageView))
+//                    .withStartPosition(position) // start from clicked image
+//                    .show();
+
+            new StfalconImageViewer.Builder<>(v.getContext(), data, (imageView, imageUrl) ->
+                    Glide.with(v.getContext())
+                            .load(new File(imageUrl.imagePath)) // use imageUrl from list
+                            .into(imageView))
+                    .withStartPosition(position) // start from clicked image
+                    .show();
         });
 
 
